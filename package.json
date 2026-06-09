@@ -1,0 +1,19 @@
+{
+  "name": "carbon-compass",
+  "version": "1.0.0",
+  "description": "A smart assistant for understanding, tracking, and reducing a personal carbon footprint.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check app.js && node --check carbon-model.js && node --check server.js"
+  },
+  "keywords": [
+    "carbon-footprint",
+    "sustainability",
+    "climate-tech",
+    "javascript"
+  ],
+  "author": "",
+  "license": "MIT"
+}

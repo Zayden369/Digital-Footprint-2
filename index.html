@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Carbon Compass helps users estimate, understand, and reduce their personal carbon footprint.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Carbon Compass</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="profile-panel" aria-label="Carbon profile inputs">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <p class="eyebrow">Personal carbon assistant</p>
+            <h1>Carbon Compass</h1>
+          </div>
+        </div>
+
+        <form id="profileForm" class="profile-form">
+          <label>
+            Household members
+            <input id="household" type="number" min="1" max="10" step="1" value="2">
+          </label>
+
+          <label>
+            Country energy mix
+            <select id="region">
+              <option value="us">United States</option>
+              <option value="eu">European Union</option>
+              <option value="india">India</option>
+              <option value="lowCarbon">Low-carbon grid</option>
+            </select>
+          </label>
+
+          <label>
+            Home electricity per month
+            <div class="input-unit">
+              <input id="electricity" type="number" min="0" max="3000" step="10" value="650">
+              <span>kWh</span>
+            </div>
+          </label>
+
+          <label>
+            Natural gas per month
+            <div class="input-unit">
+              <input id="gas" type="number" min="0" max="400" step="1" value="42">
+              <span>therms</span>
+            </div>
+          </label>
+
+          <label>
+            Car distance per week
+            <div class="input-unit">
+              <input id="carMiles" type="number" min="0" max="1200" step="5" value="145">
+              <span>mi</span>
+            </div>
+          </label>
+
+          <label>
+            Annual flights
+            <div class="flight-grid">
+              <input id="shortFlights" type="number" min="0" max="30" step="1" value="2" aria-label="Short flights">
+              <input id="longFlights" type="number" min="0" max="30" step="1" value="1" aria-label="Long flights">
+              <span>short</span>
+              <span>long</span>
+            </div>
+          </label>
+
+          <label>
+            Diet pattern
+            <select id="diet">
+              <option value="meatDaily">Meat most days</option>
+              <option value="mixed">Mixed diet</option>
+              <option value="pescatarian">Pescatarian</option>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="vegan">Vegan</option>
+            </select>
+          </label>
+
+          <label>
+            Shopping habit
+            <select id="shopping">
+              <option value="average">Average</option>
+              <option value="low">Low-buy</option>
+              <option value="high">Frequent new purchases</option>
+            </select>
+          </label>
+        </form>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Live estimate</p>
+            <h2><span id="totalFootprint">0.0</span> tonnes CO2e per year</h2>
+          </div>
+          <div class="score-card">
+            <span id="scoreLabel">Building profile</span>
+            <strong id="scoreValue">--</strong>
+          </div>
+        </header>
+
+        <section class="dashboard" aria-label="Carbon dashboard">
+          <div class="visual-panel">
+            <canvas id="footprintChart" width="680" height="360" aria-label="Emissions by category"></canvas>
+          </div>
+          <div class="assistant-panel">
+            <div class="assistant-head">
+              <div class="assistant-avatar" aria-hidden="true"></div>
+              <div>
+                <p class="eyebrow">Smart assistant</p>
+                <h3 id="assistantTitle">Tell me how you live</h3>
+              </div>
+            </div>
+            <p id="assistantMessage" class="assistant-message"></p>
+            <div id="contextTags" class="tag-row" aria-label="Profile insights"></div>
+            <div class="chat-box">
+              <input id="assistantInput" type="text" placeholder="Ask about commuting, food, energy, or travel">
+              <button id="askButton" type="button">Ask</button>
+            </div>
+            <p id="assistantReply" class="assistant-reply" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="plan-section" aria-label="Reduction plan">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Recommended next steps</p>
+              <h3>Your action plan</h3>
+            </div>
+            <div class="potential">
+              <span>Potential reduction</span>
+              <strong id="potentialReduction">0.0 t</strong>
+            </div>
+          </div>
+          <div id="actionList" class="action-list"></div>
+        </section>
+
+        <section class="progress-section" aria-label="Tracked progress">
+          <div>
+            <p class="eyebrow">Progress tracker</p>
+            <h3>Impact from selected actions</h3>
+          </div>
+          <div class="progress-grid">
+            <div>
+              <span class="metric-label">New estimate</span>
+              <strong id="newEstimate">0.0 t</strong>
+            </div>
+            <div>
+              <span class="metric-label">Actions active</span>
+              <strong id="activeActions">0</strong>
+            </div>
+            <div>
+              <span class="metric-label">Percent reduced</span>
+              <strong id="percentReduced">0%</strong>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="carbon-model.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
